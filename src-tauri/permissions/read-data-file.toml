@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-read-data-file"
+description = "Permite leer un archivo de datos de la app (notes.json / spotify.json)"
+commands.allow = ["read_data_file"]

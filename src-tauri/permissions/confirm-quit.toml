@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-confirm-quit"
+description = "Permite confirmar la salida de la app tras guardar cambios pendientes"
+commands.allow = ["confirm_quit"]

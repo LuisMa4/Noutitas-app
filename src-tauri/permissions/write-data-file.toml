@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-write-data-file"
+description = "Permite escribir de forma atomica un archivo de datos de la app"
+commands.allow = ["write_data_file"]

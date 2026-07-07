@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-spotify-auth-listen"
+description = "Permite levantar el listener local temporal para el callback OAuth de Spotify"
+commands.allow = ["spotify_auth_listen"]

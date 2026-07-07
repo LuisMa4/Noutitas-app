@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-backup-corrupt-file"
+description = "Permite respaldar un archivo de datos corrupto antes de sobrescribirlo"
+commands.allow = ["backup_corrupt_file"]

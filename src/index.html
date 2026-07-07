@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noutitas</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <div id="app">
+      <div class="titlebar" data-tauri-drag-region>
+        <span class="titlebar-title" id="titlebar-title" data-tauri-drag-region>Noutitas</span>
+        <div class="titlebar-actions">
+          <button id="btn-min" class="titlebar-btn" title="Colapsar">–</button>
+          <button id="btn-close" class="titlebar-btn" title="Cerrar">✕</button>
+        </div>
+      </div>
+
+      <ul id="notes-list" class="notes-list"></ul>
+
+      <div class="new-note-row">
+        <span class="note-handle-spacer"></span>
+        <button id="btn-type" class="type-btn" title="Tipo de nota">N</button>
+        <input id="quick-input" type="text" placeholder="Escribe la siguiente nota…" autocomplete="off" maxlength="2000" />
+        <div id="type-menu" class="type-menu hidden">
+          <button data-type="note">Nota</button>
+          <button data-type="task">Tarea</button>
+          <button data-type="idea">Idea</button>
+        </div>
+      </div>
+
+      <div id="due-picker" class="due-picker hidden">
+        <div class="due-presets">
+          <button data-preset="1h">En 1 hora</button>
+          <button data-preset="tonight">Esta tarde</button>
+          <button data-preset="tomorrow">Mañana 9am</button>
+          <button data-preset="clear">Quitar</button>
+        </div>
+        <div class="due-custom">
+          <input type="datetime-local" id="due-custom-input" />
+        </div>
+        <div class="due-actions">
+          <button id="due-cancel">Cancelar</button>
+          <button id="due-confirm" class="btn-primary">Guardar</button>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <div id="spotify-player" class="spotify-player hidden">
+          <img id="spotify-cover" class="spotify-cover" alt="" />
+          <div class="spotify-info">
+            <div id="spotify-title" class="spotify-title"></div>
+            <div id="spotify-artist" class="spotify-artist"></div>
+          </div>
+          <div class="spotify-controls">
+            <button id="spotify-prev" title="Anterior">⏮</button>
+            <button id="spotify-play" title="Reproducir/Pausar">⏯</button>
+            <button id="spotify-next" title="Siguiente">⏭</button>
+          </div>
+        </div>
+        <button id="btn-settings" class="settings-btn" title="Configuración">⚙</button>
+      </div>
+
+      <div id="settings-panel" class="settings-panel hidden">
+        <div class="settings-header" data-tauri-drag-region>
+          <h2>Configuración</h2>
+          <button id="settings-close" class="titlebar-btn">✕</button>
+        </div>
+        <div class="settings-body">
+          <div class="settings-section">
+            <h3>General</h3>
+            <div class="settings-row">
+              <label for="toggle-autostart">Iniciar con Windows</label>
+              <label class="switch">
+                <input type="checkbox" id="toggle-autostart" />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-section" id="spotify-settings">
+            <h3>Spotify</h3>
+            <p class="settings-hint">
+              Registra tu propia app en el
+              <a id="spotify-dashboard-link" href="#">Dashboard de Spotify for Developers</a>,
+              agrega la Redirect URI <code>http://127.0.0.1:8888/callback</code> y pega aquí tu Client ID.
+            </p>
+            <input type="text" id="spotify-client-id" placeholder="Spotify Client ID" />
+            <div class="settings-row">
+              <button id="spotify-connect-btn" class="btn btn-primary">Conectar Spotify</button>
+              <button id="spotify-disconnect-btn" class="btn hidden">Desconectar</button>
+            </div>
+            <p id="spotify-status" class="settings-hint"></p>
+          </div>
+
+          <div class="settings-section" id="history-section">
+            <h3>Historial</h3>
+            <p class="settings-hint">Notas hechas o descartadas. Las descartadas se eliminan a los 7 días.</p>
+            <ul id="history-list" class="history-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+    </div>
+  </body>
+</html>
